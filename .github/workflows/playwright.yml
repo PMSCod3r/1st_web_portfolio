@@ -30,7 +30,7 @@ jobs:
       run: pytest --tracing=retain-on-failure
 
     - name: Upload Playwright traces
-      uses: actions/upload-artifact@v5
+      uses: actions/upload-artifact@v6
       if: ${{ !cancelled() }}
       with:
         name: portfolio-test-traces

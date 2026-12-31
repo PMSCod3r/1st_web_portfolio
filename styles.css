@@ -73,6 +73,8 @@ body {
   position: relative;
   z-index: 1000;
   padding: 0.7rem;
+  background: transparent;
+  border: none;
 }
 .open-sidenav-button:hover {
   cursor: pointer;
@@ -80,6 +82,7 @@ body {
 }
 
 .bar1, .bar2, .bar3 {
+  display: block;
   width: 1.6rem;
   height: 0.32rem;
   background-color: white;

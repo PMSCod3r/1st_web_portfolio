@@ -21,7 +21,13 @@ document.getElementById("open-sidenav-button").addEventListener("click", functio
     sidenav_width = sidenav_width === 0 ? 10 : 0;
     sidenav.style.width = sidenav_width + "rem";
 
+    open_sidenav_button.setAttribute(
+        "aria-expanded",
+        sidenav_width > 0
+    );
+
 });
+
 
 // Closes sidenav when browser is resized
 window.addEventListener("resize", function() {
@@ -29,6 +35,7 @@ window.addEventListener("resize", function() {
     close_sidenav();
     }
 });
+
 
 // Closes sidenav when user clicks something else 
 // not the sidenav or the open-sidenav-button
@@ -44,10 +51,12 @@ document.addEventListener("click", function(event) {
         }
 });
 
+
 document.addEventListener("DOMContentLoaded", function() {
     adjust_flags_top_pos();
     window.addEventListener("resize", adjust_flags_top_pos);
 });
+
 
 function adjust_flags_top_pos() {
 
@@ -86,9 +95,11 @@ function adjust_flags_top_pos() {
 
 };
 
+
 function close_sidenav() {
     const open_sidenav_button = document.getElementById("open-sidenav-button");
     const sidenav = document.getElementById("sidenav");
     sidenav.style.width = "0";
     open_sidenav_button.classList.remove("change");
+    open_sidenav_button.setAttribute("aria-expanded", "false");
 }

@@ -211,11 +211,11 @@ body {
 .project {
   height: 20rem;
   background: white;
-  cursor: pointer;
 }
-.non-clickable-link {
+.project-link {
+  display: block;
+  height: 100%;
   text-decoration: none;
-  pointer-events: none;
 }
 
 .placeholder {
@@ -273,15 +273,19 @@ body {
   visibility: hidden;
   color: var(--w3_navy);
 }
-.project:hover .project-tile::before {
+/* Creates the effect of the darker green background expanding from left to right. */
+.project-link[href]:hover .project-tile::before,
+.project-link[href]:focus-visible .project-tile::before {
   width: 100%;
 }
-.project:hover .element-tag {
+/* 	Makes the < and /> symbols surrounding the project name visible. */
+.project-link[href]:hover .element-tag,
+.project-link[href]:focus-visible .element-tag {
   visibility: visible;
 }
 
 
-/* CONTACT SECTION*/
+/* CONTACT SECTION */
 .contact {
   width: 100%;
   height: calc(100vh - 5.4rem);

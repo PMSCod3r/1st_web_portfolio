@@ -21,6 +21,9 @@ document.getElementById("open-sidenav-button").addEventListener("click", functio
     sidenav_width = sidenav_width === 0 ? 10 : 0;
     sidenav.style.width = sidenav_width + "rem";
 
+    // Prevents interaction when the sidenav is closed
+    sidenav.inert = sidenav_width === 0;
+
     open_sidenav_button.setAttribute(
         "aria-expanded",
         sidenav_width > 0
@@ -40,21 +43,26 @@ window.addEventListener("resize", function() {
 // Closes sidenav when user clicks something else 
 // not the sidenav or the open-sidenav-button
 document.addEventListener("click", function(event) {
+
     const sidenav = document.getElementById("sidenav");
     const open_sidenav_button = document.getElementById("open-sidenav-button");
     const isClickInsideSidenav = sidenav.contains(event.target);
+
     const isClickOnOpenSidenavButton = open_sidenav_button.contains(event.target);
     if(!isClickInsideSidenav && 
         !isClickOnOpenSidenavButton &&
         sidenav.offsetWidth > 0) {
         close_sidenav();
         }
+        
 });
 
 
 document.addEventListener("DOMContentLoaded", function() {
+
     adjust_flags_top_pos();
     window.addEventListener("resize", adjust_flags_top_pos);
+
 });
 
 
@@ -97,9 +105,13 @@ function adjust_flags_top_pos() {
 
 
 function close_sidenav() {
+
     const open_sidenav_button = document.getElementById("open-sidenav-button");
     const sidenav = document.getElementById("sidenav");
+
     sidenav.style.width = "0";
+    sidenav.inert = true;
     open_sidenav_button.classList.remove("change");
     open_sidenav_button.setAttribute("aria-expanded", "false");
+
 }
